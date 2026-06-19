@@ -39,6 +39,12 @@ It's built as **one self-contained `index.html`** — no framework, no bundler, 
 
 **Live demo — deploying soon.** _(A `.pages.dev` link will live here once it's shipped.)_
 
+Here's a scroll-through of the actual page so you can see the reveals, timeline, and counters in motion:
+
+<p align="center">
+  <img src="assets/demo.gif" alt="Scroll-through of the Elevare landing page" width="100%" />
+</p>
+
 In the meantime, running it locally takes about 15 seconds. Keep reading.
 
 ---
