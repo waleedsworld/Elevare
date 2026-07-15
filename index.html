@@ -502,9 +502,94 @@
         overflow: hidden;
     }
     .accordion-content.open { opacity: 1; }
+
+    /* --- Keyboard focus visibility (accessibility) --- */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    summary:focus-visible {
+        outline: 2px solid #A0D8F8;
+        outline-offset: 2px;
+        border-radius: 6px;
+    }
+    .light a:focus-visible,
+    .light button:focus-visible,
+    .light input:focus-visible,
+    .light summary:focus-visible {
+        outline-color: #203858;
+    }
+
+    /* --- Skip to content link (screen-reader / keyboard) --- */
+    .skip-link {
+        position: fixed;
+        top: 0.75rem;
+        left: 50%;
+        transform: translate(-50%, -150%);
+        z-index: 100;
+        background: #A0D8F8;
+        color: #070B14;
+        padding: 0.6rem 1.1rem;
+        border-radius: 9999px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        transition: transform 0.25s ease;
+    }
+    .skip-link:focus {
+        transform: translate(-50%, 0);
+        outline: none;
+    }
+
+    /* --- Light-mode contrast fixes for track badges & lists --- */
+    .light .text-gray-400 { color: #4b5563 !important; }
+    .light .text-blue-300 { color: #1e40af !important; }
+    .light .text-purple-300 { color: #6b21a8 !important; }
+    .light .text-orange-300 { color: #9a3412 !important; }
+    .light .text-green-300 { color: #166534 !important; }
+    .light .bg-blue-900\/30 { background-color: rgba(30, 64, 175, 0.14) !important; }
+    .light .bg-purple-900\/30 { background-color: rgba(107, 33, 168, 0.14) !important; }
+    .light .bg-orange-900\/30 { background-color: rgba(154, 52, 18, 0.14) !important; }
+    .light .bg-green-900\/30 { background-color: rgba(22, 101, 52, 0.14) !important; }
+
+    /* --- Signup button loading state --- */
+    .btn-spinner {
+        display: inline-block;
+        width: 1rem;
+        height: 1rem;
+        border: 2px solid rgba(7, 11, 20, 0.35);
+        border-top-color: #070B14;
+        border-radius: 50%;
+        animation: btnspin 0.7s linear infinite;
+    }
+    @keyframes btnspin { to { transform: rotate(360deg); } }
+
+    /* --- Respect reduced-motion: disable decorative animation, keep content visible --- */
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.001ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.001ms !important;
+            scroll-behavior: auto !important;
+        }
+        /* Force text-reveal / fade-up content to its final visible state */
+        .ai-char,
+        .ai-word,
+        .text-gradient.ai-content,
+        .fade-up-block,
+        #signup-form {
+            opacity: 1 !important;
+            transform: none !important;
+            filter: none !important;
+        }
+        .parallax-effect { transform: none !important; }
+    }
     </style>
 </head>
 <body class="relative antialiased selection:bg-elevare-sky/30 selection:text-white">
+
+    <!-- Skip to content (keyboard / screen-reader accessibility) -->
+    <a href="#main-content" class="skip-link">Skip to content</a>
 
     <!-- Background (component) added by UnicornStudio - 3D Ring Effect -->
     <div class="aura-background-component fixed top-0 w-full h-screen hue-rotate-180" data-alpha-mask="80" style="mask-image: linear-gradient(to bottom, transparent, black 0%, black 80%, transparent); -webkit-mask-image: linear-gradient(to bottom, transparent, black 0%, black 80%, transparent);">
@@ -535,7 +620,7 @@
     <div id="scroll-progress" class="scroll-progress" role="progressbar" aria-hidden="true"></div>
 
     <!-- Navigation -->
-    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 glass-nav backdrop-blur-md transition-all duration-500">
+    <nav id="navbar" aria-label="Primary" class="fixed top-0 left-0 right-0 z-50 glass-nav backdrop-blur-md transition-all duration-500">
         <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
             <!-- Logo area -->
             <a href="#" class="flex items-center gap-2 group cursor-pointer">
@@ -566,6 +651,8 @@
             </div>
         </div>
     </nav>
+
+    <main id="main-content">
 
     <!-- 1. HERO SECTION -->
     <section class="relative pt-36 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
@@ -1011,6 +1098,8 @@
         </div>
     </section>
 
+    </main>
+
     <!-- Footer -->
     <footer class="py-10 border-t border-white/5 bg-elevare-dark text-center">
         <div class="flex items-center justify-center gap-2 mb-4 opacity-50 grayscale hover:grayscale-0 transition-all">
@@ -1290,6 +1379,8 @@
             const input = document.getElementById('signup-email');
             const msg = document.getElementById('signup-msg');
             if (!form || !input || !msg) return;
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const submitHTML = submitBtn ? submitBtn.innerHTML : '';
 
             const isValidEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 
@@ -1315,6 +1406,11 @@
                 } catch (err) { /* localStorage may be unavailable; non-fatal */ }
                 showMsg("You're on the list! Taking you to the WhatsApp crew…", true);
                 input.value = '';
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.setAttribute('aria-busy', 'true');
+                    submitBtn.innerHTML = '<span class="btn-spinner" aria-hidden="true"></span><span>Redirecting…</span>';
+                }
                 setTimeout(() => { window.location.href = WHATSAPP_URL; }, 1200);
             });
         })();
