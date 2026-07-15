@@ -22,7 +22,7 @@
 <p align="center">
   <img src="assets/demo.gif" alt="Elevare in motion — animated hero, scroll reveals, and theme toggle" width="100%" />
   <br/>
-  <sub><i>▶ Live walkthrough — drop a screen recording at <code>assets/demo.gif</code> to light this up. Static shots below in the meantime.</i></sub>
+  <sub><i>▶ Live walkthrough — animated hero, scroll reveals, and theme toggle. Static shots below.</i></sub>
 </p>
 
 <p align="center">
