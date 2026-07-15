@@ -12,24 +12,49 @@
     <link rel="icon" type="image/png" href="logo.png">
     <link rel="apple-touch-icon" href="logo.png">
     <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://elevare.pages.dev/">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
+    <meta property="og:url" content="https://elevare.pages.dev/">
     <meta property="og:title" content="ELEVARE | Grow. Connect. Elevate.">
     <meta property="og:description" content="Your glow-up isn't a solo mission. Join the community where young founders, builders, and students stop grinding alone and start shipping together.">
-    <meta property="og:image" content="logo.png">
+    <meta property="og:image" content="https://elevare.pages.dev/logo.png">
+    <meta property="og:image:width" content="499">
+    <meta property="og:image:height" content="500">
+    <meta property="og:image:alt" content="Elevare logo">
     <meta property="og:site_name" content="Elevare">
+    <meta property="og:locale" content="en_US">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="ELEVARE | Grow. Connect. Elevate.">
     <meta name="twitter:description" content="Your glow-up isn't a solo mission. Join the community where young founders, builders, and students ship together.">
-    <meta name="twitter:image" content="logo.png">
+    <meta name="twitter:image" content="https://elevare.pages.dev/logo.png">
+    <meta name="twitter:image:alt" content="Elevare logo">
+
+    <!-- Preconnect / DNS-prefetch for third-party CDNs (perf) -->
+    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin="">
+    <link rel="preconnect" href="https://unpkg.com" crossorigin="">
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
 
     <!-- Fonts: Space Grotesk (Headings) & Inter (Body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Space+Grotesk:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Elevare",
+      "url": "https://elevare.pages.dev/",
+      "logo": "https://elevare.pages.dev/logo.png",
+      "description": "Elevare is the community for young founders, builders, and students who want to stop grinding alone and start shipping together.",
+      "slogan": "Grow. Connect. Elevate."
+    }
+    </script>
     
     <!-- Tailwind CSS (via CDN for single file requirement) -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -490,7 +515,7 @@
             <!-- Logo area -->
             <a href="#" class="flex items-center gap-2 group cursor-pointer">
                 <div class="relative w-10 h-10">
-                    <img src="logo.png" alt="Elevare Logo" class="w-full h-full object-contain transform group-hover:scale-110 transition-transform duration-300">
+                    <img src="logo.png" alt="Elevare Logo" width="499" height="500" decoding="async" fetchpriority="high" class="w-full h-full object-contain transform group-hover:scale-110 transition-transform duration-300">
                 </div>
                 <span class="ai-observe font-heading font-semibold text-xl tracking-tight text-white group-hover:text-elevare-sky transition-colors ai-hover-target">
                     elevare<span class="text-elevare-mid">.</span>
