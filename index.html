@@ -544,12 +544,13 @@
                     </p>
 
                     <!-- Email/CTA Input Group -->
-                    <div class="flex flex-col sm:flex-row gap-3 max-w-md opacity-0 animate-[animationIn_0.8s_1s_forwards] blur-sm filter" style="animation-fill-mode: forwards;">
-                        <input type="email" placeholder="Enter your email address" class="flex-1 bg-white text-elevare-dark placeholder:text-elevare-gray px-4 py-3.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-elevare-sky text-base">
-                        <button class="bg-elevare-sky hover:bg-elevare-sky/90 text-elevare-dark px-8 py-3.5 rounded-lg font-medium transition-all flex items-center justify-center gap-2 text-base ai-hover-target">
+                    <form id="signup-form" novalidate class="flex flex-col sm:flex-row gap-3 max-w-md opacity-0 animate-[animationIn_0.8s_1s_forwards] blur-sm filter" style="animation-fill-mode: forwards;">
+                        <input id="signup-email" name="email" type="email" required autocomplete="email" placeholder="Enter your email address" class="flex-1 bg-white text-elevare-dark placeholder:text-elevare-gray px-4 py-3.5 rounded-lg focus:outline-none focus:ring-2 focus:ring-elevare-sky text-base">
+                        <button type="submit" class="bg-elevare-sky hover:bg-elevare-sky/90 text-elevare-dark px-8 py-3.5 rounded-lg font-medium transition-all flex items-center justify-center gap-2 text-base ai-hover-target whitespace-nowrap">
                             <span class="ai-observe">Join Now</span> <i data-lucide="chevron-right" class="w-4 h-4"></i>
                         </button>
-                    </div>
+                    </form>
+                    <p id="signup-msg" class="text-sm mt-3 h-5 transition-all duration-300 opacity-0" role="status" aria-live="polite"></p>
                 </div>
 
                 <!-- Right Side Info (With Float Animation) -->
@@ -684,7 +685,7 @@
                 <!-- Card 6 -->
                 <div class="bg-gradient-to-br from-elevare-navy to-elevare-dark border border-elevare-mid/30 p-8 rounded-2xl transition-all duration-300 group relative overflow-hidden">
                     <div class="absolute top-0 right-0 p-4 opacity-10">
-                        <i data-lucide="eagle" class="w-24 h-24 text-white"></i>
+                        <i data-lucide="bird" class="w-24 h-24 text-white"></i>
                     </div>
                     <div class="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center mb-6 text-white group-hover:scale-110 transition-transform">
                         <i data-lucide="sparkles" class="w-6 h-6"></i>
@@ -855,9 +856,9 @@
     <!-- 6. SOCIAL PROOF (STATS) -->
     <section class="py-24 border-y border-white/5 bg-elevare-dark/50">
         <div class="max-w-7xl mx-auto px-6">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div id="stats" class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
                 <div>
-                    <div class="text-3xl md:text-4xl font-heading font-semibold text-white mb-2">100+</div>
+                    <div class="stat-num text-3xl md:text-4xl font-heading font-semibold text-white mb-2" data-count="100" data-suffix="+" data-prefix="">0+</div>
                     <div class="text-xs text-elevare-gray uppercase tracking-widest">Founding Members</div>
                 </div>
                 <div>
@@ -865,7 +866,7 @@
                     <div class="text-xs text-elevare-gray uppercase tracking-widest">Resource Drops</div>
                 </div>
                 <div>
-                    <div class="text-3xl md:text-4xl font-heading font-semibold text-white mb-2">$0</div>
+                    <div class="stat-num text-3xl md:text-4xl font-heading font-semibold text-white mb-2" data-count="0" data-suffix="" data-prefix="$">$0</div>
                     <div class="text-xs text-elevare-gray uppercase tracking-widest">Cost to Join</div>
                 </div>
                 <div>
@@ -942,7 +943,7 @@
         
         <!-- Eagle Watermark Center -->
         <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-5 pointer-events-none">
-             <i data-lucide="eagle" class="w-96 h-96 text-white"></i>
+             <i data-lucide="bird" class="w-96 h-96 text-white"></i>
         </div>
 
         <div class="relative z-10 px-6">
@@ -969,9 +970,14 @@
             </span>
         </div>
         <p class="text-elevare-gray text-xs">
-            © 2024 Elevare Community. Grow • Connect • Elevate.
+            © <span id="footer-year">2025</span> Elevare Community. Grow • Connect • Elevate.
         </p>
     </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" aria-label="Back to top" class="hidden md:flex fixed bottom-6 right-6 z-50 w-11 h-11 items-center justify-center rounded-full bg-elevare-sky/90 text-elevare-dark shadow-lg opacity-0 pointer-events-none translate-y-4 transition-all duration-300 hover:scale-110 hover:bg-elevare-sky">
+        <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
 
     <!-- Sticky Mobile Bottom Bar -->
     <div class="md:hidden fixed bottom-6 left-6 right-6 z-50 flex gap-3">
@@ -1219,6 +1225,97 @@
             if (themeToggleMobile) {
                 themeToggleMobile.addEventListener('click', toggleTheme);
             }
+        })();
+
+        // --- Footer year (always current) ---
+        (function() {
+            const y = document.getElementById('footer-year');
+            if (y) y.textContent = new Date().getFullYear();
+        })();
+
+        // --- Email Signup: validate, remember, then hand off to WhatsApp ---
+        (function() {
+            const WHATSAPP_URL = 'https://chat.whatsapp.com/Hi6V8PWTe7M669sIKI7XcL';
+            const form = document.getElementById('signup-form');
+            const input = document.getElementById('signup-email');
+            const msg = document.getElementById('signup-msg');
+            if (!form || !input || !msg) return;
+
+            const isValidEmail = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+
+            function showMsg(text, ok) {
+                msg.textContent = text;
+                msg.style.opacity = '1';
+                msg.style.color = ok ? '#A0D8F8' : '#ff8080';
+            }
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = input.value.trim();
+                if (!isValidEmail(email)) {
+                    showMsg('Hmm, that email looks a little off — mind checking it?', false);
+                    input.focus();
+                    return;
+                }
+                // Remember the sign-up locally (no backend needed for a landing page)
+                try {
+                    const list = JSON.parse(localStorage.getItem('elevare_signups') || '[]');
+                    if (!list.includes(email)) list.push(email);
+                    localStorage.setItem('elevare_signups', JSON.stringify(list));
+                } catch (err) { /* localStorage may be unavailable; non-fatal */ }
+                showMsg("You're on the list! Taking you to the WhatsApp crew…", true);
+                input.value = '';
+                setTimeout(() => { window.location.href = WHATSAPP_URL; }, 1200);
+            });
+        })();
+
+        // --- Animated count-up for stats (runs once when in view) ---
+        (function() {
+            const stats = document.getElementById('stats');
+            if (!stats) return;
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            function animate(el) {
+                const target = parseInt(el.getAttribute('data-count'), 10) || 0;
+                const prefix = el.getAttribute('data-prefix') || '';
+                const suffix = el.getAttribute('data-suffix') || '';
+                if (reduceMotion) { el.textContent = prefix + target + suffix; return; }
+                const duration = 1400;
+                const start = performance.now();
+                function frame(now) {
+                    const p = Math.min((now - start) / duration, 1);
+                    const eased = 1 - Math.pow(1 - p, 3); // easeOutCubic
+                    el.textContent = prefix + Math.round(eased * target) + suffix;
+                    if (p < 1) requestAnimationFrame(frame);
+                }
+                requestAnimationFrame(frame);
+            }
+
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        stats.querySelectorAll('.stat-num').forEach(animate);
+                        obs.disconnect();
+                    }
+                });
+            }, { threshold: 0.4 });
+            obs.observe(stats);
+        })();
+
+        // --- Back to top button ---
+        (function() {
+            const btn = document.getElementById('back-to-top');
+            if (!btn) return;
+            function toggle() {
+                if (window.scrollY > 600) {
+                    btn.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+                } else {
+                    btn.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+                }
+            }
+            window.addEventListener('scroll', toggle, { passive: true });
+            btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+            toggle();
         })();
     </script>
 
