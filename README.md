@@ -1,144 +1,128 @@
-# Elevare - Community Landing Page
+<div align="center">
+  <img src="logo.png" alt="Elevare logo" width="96" />
 
-**Grow. Connect. Elevate.**
+  # Elevare — Grow. Connect. Elevate.
 
-Elevare is a community platform designed for young founders, builders, and students who want to stop grinding alone and start shipping together. This landing page serves as the entry point to join our WhatsApp community where members get access to opportunities, resources, and a network of like-minded individuals.
+  **The community landing page for young founders, builders, and students who are done grinding alone.**
 
-## 🌟 Features
+  _One file. Zero build step. All vibes._
+</div>
 
-### Hero Section
-- **Animated 3D Ring Background**: Interactive spinning ring effect powered by UnicornStudio that responds to scroll and mouse movements
-- **AI Text Reveal Animation**: Smooth character-by-character and word-by-word text animations with blur effects
-- **Parallax Effects**: Depth and movement as you scroll through the page
-- **Grid Lines Overlay**: Subtle vertical grid lines for a modern, technical aesthetic
-- **Responsive Design**: Fully optimized for desktop, tablet, and mobile devices
-
-### Sections
-
-1. **Hero Section**: Main call-to-action with email signup and community introduction
-2. **Why This Exists**: Problem statement and value proposition
-3. **What You Unlock**: Grid of 6 key benefits (Freelance Gigs, Global Access, Network, Startup Culture, Resources, Culture)
-4. **How to Level Up**: Timeline showing the 3-step onboarding process
-5. **Choose Your Character**: Four tracks (Freelance, Global, Startup, Network)
-6. **Social Proof**: Statistics about the community
-7. **FAQ**: Accordion-style frequently asked questions
-8. **Final CTA**: Call-to-action to join WhatsApp
-
-### Interactive Features
-
-- **Dark/Light Mode Toggle**: Seamless theme switching with localStorage persistence
-- **Smooth Animations**: Fade-in, slide-up, and blur effects throughout
-- **Accordion FAQ**: Expandable/collapsible FAQ items with smooth transitions
-- **Hover Effects**: Interactive elements respond to user interaction
-- **Scroll Animations**: Elements animate into view as you scroll
-
-## 🎨 Color Palette
-
-The website uses a carefully curated blue color scheme:
-
-- **Deep Navy**: `#203858` - Primary dark backgrounds
-- **Mid Blue**: `#5880B0` - Accents and secondary elements
-- **Light Sky**: `#A0D8F8` - CTAs, highlights, and primary actions
-- **Teal-Gray**: `#386068` - Borders, subtle accents
-- **Soft Gray**: `#B8B8B8` - Secondary text
-- **Light Background**: `#F7FAFF` - Light mode background
-- **Dark Background**: `#070B14` - Dark mode background
-
-## 🛠️ Technical Stack
-
-- **HTML5**: Semantic markup
-- **Tailwind CSS**: Utility-first CSS framework (via CDN)
-- **Lucide Icons**: Modern icon library
-- **UnicornStudio**: 3D background animation library
-- **Vanilla JavaScript**: No framework dependencies
-
-### Fonts
-- **Space Grotesk**: Headings
-- **Inter**: Body text
-
-## 📁 File Structure
-
-```
-elevare/
-├── t.html          # Main landing page
-├── logo.png        # Elevare logo
-└── README.md       # This file
-```
-
-## 🚀 Getting Started
-
-1. **Open the HTML file**: Simply open `t.html` in a modern web browser
-2. **No build process required**: All dependencies are loaded via CDN
-3. **Local development**: Use a local server for best results (e.g., `python -m http.server` or `npx serve`)
-
-## 🎯 Key Functionality
-
-### Theme Toggle
-- Click the sun/moon icon in the navigation to switch between dark and light modes
-- Preference is saved in localStorage
-- All colors and effects adapt automatically
-
-### WhatsApp Integration
-- All CTAs link to: `https://chat.whatsapp.com/Hi6V8PWTe7M669sIKI7XcL`
-- Mobile users get a sticky bottom bar for easy access
-
-### Animations
-- **Text Reveal**: Text animates in with blur and translateY effects
-- **Parallax**: Elements move at different speeds on scroll
-- **Fade Up Blocks**: Content fades in as it enters viewport
-- **Float Animation**: Subtle floating effect on badges and icons
-
-## 📱 Responsive Breakpoints
-
-- **Mobile**: < 768px
-- **Tablet**: 768px - 1024px
-- **Desktop**: > 1024px
-
-## 🎨 Customization
-
-### Updating Colors
-Colors are defined in two places:
-1. Tailwind config (lines 24-32 in `t.html`)
-2. CSS custom properties in the `<style>` section
-
-### Changing WhatsApp Link
-Search and replace all instances of:
-```
-https://chat.whatsapp.com/Hi6V8PWTe7M669sIKI7XcL
-```
-
-### Modifying Content
-All content is in semantic HTML sections. Simply edit the text within each section.
-
-## 🔧 Browser Support
-
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
-
-## 📝 Notes
-
-- The 3D ring effect requires an internet connection (loads UnicornStudio from CDN)
-- All icons are loaded from Lucide CDN
-- Tailwind CSS is loaded from CDN for easy updates
-- No build step required - pure HTML/CSS/JS
-
-## 🎯 Community Tracks
-
-1. **Freelance Track**: For designers, developers, and writers
-2. **Global Track**: For students aiming for top universities or studying abroad
-3. **Startup Track**: For visionaries building MVPs or raising pre-seed
-4. **Network Track**: For people who want to connect with everyone
-
-## 📞 Contact
-
-Join our WhatsApp community to get started:
-[WhatsApp Group Link](https://chat.whatsapp.com/Hi6V8PWTe7M669sIKI7XcL)
+<p align="center">
+  <img src="docs/media/hero-dark.png" alt="Elevare hero section" width="100%" />
+</p>
 
 ---
 
-**Built with ❤️ for the Elevare Community**
+## What is this?
 
-*Grow. Connect. Elevate.*
+Elevare is a single-page landing site for a WhatsApp community aimed at young founders, freelancers, and students. The pitch is simple: your glow-up isn't a solo mission. The page sells that idea with a punchy hero, a "what you unlock" grid, a level-up timeline, four community tracks to pick from, some social proof, and a no-🧢 FAQ — then funnels everyone into the WhatsApp group.
 
+It's built as **one self-contained `index.html`** — no framework, no bundler, no `node_modules` graveyard. Tailwind, Lucide icons, and the fonts all load from CDN, so you can open the file and it just... works. (We like it that way.)
+
+## Why it's kind of cool
+
+- **A living 3D hero** — an interactive spinning-ring background (via UnicornStudio) that reacts to scroll and cursor.
+- **AI-style text reveals** — headings and copy animate in character-by-character with a blur-to-focus effect as you scroll.
+- **Dark & light mode** — a real theme toggle that remembers your choice in `localStorage`.
+- **Animated stat counters** — the social-proof numbers count up when they scroll into view.
+- **A signup that actually does something** — email validation, friendly inline feedback, local persistence, then a smooth handoff to WhatsApp.
+- **Genuinely mobile-first** — a sticky "Join the Group" bar on phones, responsive grids everywhere, and a `prefers-reduced-motion` escape hatch for the animations.
+
+## Screenshots
+
+| Community tracks | On your phone |
+| :--: | :--: |
+| <img src="docs/media/tracks-dark.png" alt="Choose your character tracks" width="100%"/> | <img src="docs/media/hero-mobile.png" alt="Elevare on mobile" width="230"/> |
+
+## Live demo
+
+**Live demo — deploying soon.** _(A `.pages.dev` link will live here once it's shipped.)_
+
+In the meantime, running it locally takes about 15 seconds. Keep reading.
+
+---
+
+## Get it running (beginner-friendly, promise)
+
+You don't need Node, npm, or any build tools. You just need a way to serve a folder over HTTP. Here's the absolute-zero-assumptions path.
+
+### Prerequisites
+
+- **A modern browser** (Chrome, Firefox, Safari, or Edge — anything from the last couple of years).
+- **Python 3** _or_ **Node.js** — you almost certainly already have one. Check with:
+  ```bash
+  python3 --version   # e.g. Python 3.11.x
+  # or
+  node --version      # e.g. v20.x
+  ```
+  If neither prints a version, grab Python from [python.org](https://www.python.org/downloads/) or Node from [nodejs.org](https://nodejs.org/).
+
+> **Why not just double-click `index.html`?** You _can_, and most of it works. But a couple of niceties (the 3D background and CDN assets) behave best when the page is served over `http://` instead of `file://`. A tiny local server fixes that.
+
+### 1. Get the code
+
+```bash
+git clone https://github.com/waleedsworld/Elevare.git
+cd Elevare
+```
+
+### 2. Serve it locally
+
+Pick whichever you have:
+
+**Python (already installed on most machines):**
+```bash
+python3 -m http.server 4808
+```
+
+**Node (via the zero-install `serve` package):**
+```bash
+npx serve -l 4808
+```
+
+### 3. Open it
+
+Visit **http://localhost:4808** in your browser. That's it. You're in. 🎉
+
+Press `Ctrl + C` in the terminal to stop the server when you're done.
+
+---
+
+## Project structure
+
+```
+Elevare/
+├── index.html        # The entire site — markup, styles, and scripts
+├── logo.png          # Elevare mark (also used as the favicon)
+├── wrangler.jsonc    # Cloudflare Pages/Workers static-asset config
+├── docs/media/       # Screenshots used in this README
+└── README.md         # You are here
+```
+
+## Make it yours
+
+Everything is tunable right inside `index.html`:
+
+- **Brand colors** live in the Tailwind config near the top (`elevare.navy`, `elevare.sky`, …) and mirror into CSS custom properties in the `<style>` block.
+- **The WhatsApp link** is the constant `WHATSAPP_URL` in the signup script, plus the `href`s on the CTA buttons. Search-and-replace `chat.whatsapp.com/...` to repoint the whole site.
+- **Copy & sections** are plain semantic HTML — the hero, the "What You Unlock" grid, the timeline, the tracks, stats, and FAQ are each clearly commented. Edit the text in place.
+- **Fonts** are Space Grotesk (headings) and Inter (body), loaded from Google Fonts.
+
+## Tech stack
+
+- **HTML5** — one semantic, hand-written file.
+- **Tailwind CSS** (CDN) — utility-first styling.
+- **Vanilla JavaScript** — theme toggle, scroll animations, count-ups, form handling. No framework.
+- **Lucide** — clean icon set.
+- **UnicornStudio** — the animated 3D ring background.
+
+## Deploying
+
+The repo ships with a `wrangler.jsonc` that serves the folder as static assets, so **Cloudflare Pages** (or Workers Static Assets) is the natural home — point it at the repo, no build command needed. Any static host works too: Netlify, GitHub Pages, Vercel, or an S3 bucket. It's just files.
+
+---
+
+<div align="center">
+  <sub>Built with ☕ and a bias for shipping. <b>Grow • Connect • Elevate.</b></sub>
+</div>
